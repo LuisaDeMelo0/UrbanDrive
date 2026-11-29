@@ -23,6 +23,7 @@ namespace UrbanDrive
                 Console.WriteLine("5 - Exibir configurações do sistema");
                 Console.WriteLine("6 - Exibir motorista e CNH");
                 Console.WriteLine("7 - Testar Carro");
+                Console.WriteLine("8 - Comparar aluguel de Carro e Patinete");
                 Console.WriteLine("0 - Sair");
                 Console.Write("Escolha uma opção: ");
 
@@ -76,6 +77,10 @@ namespace UrbanDrive
                             TestarCarro();
                             break;
 
+                        case "8":
+                            TestarPolimorfismo();
+                            break;
+
                         default:
                             Console.WriteLine("Opção inválida.");
                             break;
@@ -110,6 +115,30 @@ namespace UrbanDrive
 
             try { carroTeste.CalcularAluguel(0); }
             catch (ArgumentException ex) { Console.WriteLine("Dias inválidos: " + ex.Message); }
+        }
+
+        static void TestarPolimorfismo()
+        {
+            Console.Clear();
+            Console.WriteLine("=== Polimorfismo: Carro x Patinete ===");
+
+            Veiculo[] veiculos =
+            {
+        new Carro(10, "CAR-0001", "Gol", 100m, 4),
+        new Patinete(11, "PAT-0001", "Patinete X", 30m, 25)
+    };
+
+            foreach (Veiculo v in veiculos)
+            {
+                v.ExibirInformacoes();
+                Console.WriteLine($"Aluguel de 3 dias: R$ {v.CalcularAluguel(3):F2}\n");
+            }
+
+            try { new Patinete(12, "PAT-0002", "Patinete Y", 30m, 0); }
+            catch (ArgumentException ex) { Console.WriteLine("Autonomia inválida: " + ex.Message); }
+
+            Console.WriteLine("\nPressione Enter para voltar ao menu...");
+            Console.ReadLine();
         }
     }
 }
