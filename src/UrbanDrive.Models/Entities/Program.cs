@@ -1,5 +1,6 @@
 using System;
 using UrbanDrive.Entities;
+using UrbanDrive.Interfaces;
 
 namespace UrbanDrive
 {
@@ -24,6 +25,7 @@ namespace UrbanDrive
                 Console.WriteLine("6 - Exibir motorista e CNH");
                 Console.WriteLine("7 - Testar Carro");
                 Console.WriteLine("8 - Comparar aluguel de Carro e Patinete");
+                Console.WriteLine("9 - Testar veículos elétricos");
                 Console.WriteLine("0 - Sair");
                 Console.Write("Escolha uma opção: ");
 
@@ -81,6 +83,10 @@ namespace UrbanDrive
                             TestarPolimorfismo();
                             break;
 
+                        case "9":
+                            TestarEletricos();
+                            break;
+
                         default:
                             Console.WriteLine("Opção inválida.");
                             break;
@@ -136,6 +142,35 @@ namespace UrbanDrive
 
             try { new Patinete(12, "PAT-0002", "Patinete Y", 30m, 0); }
             catch (ArgumentException ex) { Console.WriteLine("Autonomia inválida: " + ex.Message); }
+
+            Console.WriteLine("\nPressione Enter para voltar ao menu...");
+            Console.ReadLine();
+        }
+
+        static void TestarEletricos()
+        {
+            Console.Clear();
+            Console.WriteLine("=== Veículos elétricos ===");
+
+            CarroEletrico carroEletrico = new CarroEletrico(20, "ELE-0001", "Dolphin", 100m, 4, 20);
+            Patinete patinete = new Patinete(21, "PAT-0003", "Patinete Z", 30m, 25);
+            patinete.NivelBateria = 10;
+
+            Console.WriteLine($"Antes da recarga -> Carro elétrico: {carroEletrico.NivelBateria}% | Patinete: {patinete.NivelBateria}%");
+
+            IEletrico[] eletricos = { carroEletrico, patinete };
+            foreach (IEletrico eletrico in eletricos)
+            {
+                eletrico.Recarregar();
+            }
+
+            Console.WriteLine($"Depois da recarga -> Carro elétrico: {carroEletrico.NivelBateria}% | Patinete: {patinete.NivelBateria}%");
+
+            Veiculo veiculo = carroEletrico;
+            Console.WriteLine($"Aluguel de 3 dias do carro elétrico (via Veiculo): R$ {veiculo.CalcularAluguel(3):F2}");
+
+            try { new CarroEletrico(22, "ELE-0002", "Dolphin", 100m, 4, 150); }
+            catch (ArgumentException ex) { Console.WriteLine("Bateria inválida: " + ex.Message); }
 
             Console.WriteLine("\nPressione Enter para voltar ao menu...");
             Console.ReadLine();
