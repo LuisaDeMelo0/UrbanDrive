@@ -23,13 +23,30 @@ classDiagram
         +ExibirInformacoes()
     }
 
+    class CarroEletrico {
+        -int _nivelBateria
+        +int NivelBateria
+        +CarroEletrico(int identificador, string placa, string modelo, decimal valorBaseDiaria, int quantidadePortas, int nivelBateria)
+        +Recarregar()
+        +CalcularAluguel(int dias) decimal
+        +ExibirInformacoes()
+    }
+
     class Patinete {
         <<sealed>>
         -int _autonomiaBateria
+        -int _nivelBateria
         +int AutonomiaBateria
+        +int NivelBateria
         +Patinete(int identificador, string placa, string modelo, decimal valorBaseDiaria, int autonomiaBateria)
+        +Recarregar()
         +CalcularAluguel(int dias) decimal
         +ExibirInformacoes()
+    }
+
+    class IEletrico {
+        <<interface>>
+        +Recarregar()
     }
 
     class Frota {
@@ -61,6 +78,9 @@ classDiagram
 
     Veiculo <|-- Carro : herda
     Veiculo <|-- Patinete : herda
+    Carro <|-- CarroEletrico : herda
+    IEletrico <|.. CarroEletrico : implementa
+    IEletrico <|.. Patinete : implementa
     Frota o-- "0..*" Veiculo : agrega
     Motorista *-- "1" CNH : compoe
     Carro ..> ConfiguradorSistema : usa TaxaServico
