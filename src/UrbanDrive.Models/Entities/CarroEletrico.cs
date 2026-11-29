@@ -38,10 +38,9 @@ namespace UrbanDrive.Entities
             return base.CalcularAluguel(dias) + TaxaRecarga;
         }
 
-        public override void ExibirInformacoes()
+        public override string GerarRelatorio()
         {
-            base.ExibirInformacoes();
-            Console.WriteLine($"Bateria: {NivelBateria}%");
+            return $"{base.GerarRelatorio()} | Bateria: {NivelBateria}%";
         }
     }
 }

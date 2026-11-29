@@ -31,10 +31,9 @@ namespace UrbanDrive.Entities
             return subtotal + (subtotal * ConfiguradorSistema.TaxaServico);
         }
 
-        public override void ExibirInformacoes()
+        public override string GerarRelatorio()
         {
-            base.ExibirInformacoes();
-            Console.WriteLine($"Portas: {QuantidadePortas}");
+            return $"{base.GerarRelatorio()} | Portas: {QuantidadePortas}";
         }
     }
 }

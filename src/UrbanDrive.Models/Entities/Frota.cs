@@ -1,10 +1,11 @@
 
 using System;
 using System.Collections.Generic;
+using UrbanDrive.Interfaces;
 
 namespace UrbanDrive.Entities
 {
-    public class Frota
+    public class Frota : IImprimivel
     {
         private readonly List<Veiculo> _veiculos = new List<Veiculo>();
 
@@ -24,20 +25,20 @@ namespace UrbanDrive.Entities
             _veiculos.Add(veiculo);
         }
 
-        public void ExibirVeiculos()
+        public string GerarRelatorio()
         {
             if (_veiculos.Count == 0)
             {
-                Console.WriteLine("A frota não possui veículos cadastrados.");
-                return;
+                return "A frota não possui veículos cadastrados.";
             }
 
-            Console.WriteLine("\n=== Veículos da Frota ===");
+            return "=== Veículos da Frota ===\n" +
+                   string.Join("\n", _veiculos.Select(v => v.GerarRelatorio()));
+        }
 
-            foreach (Veiculo veiculo in _veiculos)
-            {
-                veiculo.ExibirInformacoes();
-            }
+        public void ExibirVeiculos()
+        {
+            Console.WriteLine(GerarRelatorio());
         }
     }
 }

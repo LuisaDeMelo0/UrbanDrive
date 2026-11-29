@@ -56,10 +56,9 @@ namespace UrbanDrive.Entities
             return subtotal;
         }
 
-        public override void ExibirInformacoes()
+        public override string GerarRelatorio()
         {
-            base.ExibirInformacoes();
-            Console.WriteLine($"Autonomia da bateria: {AutonomiaBateria} km | Nível: {NivelBateria}%");
+            return $"{base.GerarRelatorio()} | Autonomia: {AutonomiaBateria} km | Nível: {NivelBateria}%";
         }
     }
 }

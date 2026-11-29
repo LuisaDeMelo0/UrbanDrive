@@ -1,6 +1,7 @@
 using System;
 using UrbanDrive.Entities;
 using UrbanDrive.Interfaces;
+using System.Linq;
 
 namespace UrbanDrive
 {
@@ -67,12 +68,7 @@ namespace UrbanDrive
                             break;
 
                         case "6":
-                            Console.WriteLine("\n=== Dados do Motorista ===");
-                            Console.WriteLine($"ID: {motorista.Identificador}");
-                            Console.WriteLine($"Nome: {motorista.Nome}");
-                            Console.WriteLine($"Número da CNH: {motorista.CNH.Numero}");
-                            Console.WriteLine($"Categoria: {motorista.CNH.Categoria}");
-                            Console.WriteLine($"Validade: {motorista.CNH.DataValidade}");
+                            Console.WriteLine(motorista.GerarRelatorio());
                             break;
 
                         case "7":

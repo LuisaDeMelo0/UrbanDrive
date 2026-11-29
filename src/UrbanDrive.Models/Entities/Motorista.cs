@@ -1,8 +1,9 @@
 using System;
+using UrbanDrive.Interfaces;
 
 namespace UrbanDrive.Entities
 {
-    public class Motorista
+    public class Motorista : IImprimivel
     {
         private string _nome = string.Empty;
 
@@ -34,6 +35,11 @@ namespace UrbanDrive.Entities
             Identificador = identificador;
             Nome = nome;
             CNH = new CNH(numeroCNH, categoriaCNH, validadeCNH);
+        }
+
+        public string GerarRelatorio()
+        {
+            return $"Motorista {Identificador}: {Nome} | CNH {CNH.Numero} (cat. {CNH.Categoria}, validade {CNH.DataValidade})";
         }
     }
 }
