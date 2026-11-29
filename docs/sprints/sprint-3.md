@@ -4,7 +4,7 @@
 * **Grupo:** UrbanDrive
 * **Integrantes:** Luísa, Gustavo, Marcus, Vinicius
 * **Número da sprint:** 3
-* **Período:** 22/11/2026 a 29/11/2026
+* **Período:** 15/11/2026 a 22/11/2026
 * **Responsável pelo acompanhamento:** Luísa de Melo
 
 ## B. Objetivo da sprint
