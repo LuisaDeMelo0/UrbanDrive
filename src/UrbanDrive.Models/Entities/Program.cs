@@ -22,6 +22,7 @@ namespace UrbanDrive
                 Console.WriteLine("4 - Exibir veículos da frota");
                 Console.WriteLine("5 - Exibir configurações do sistema");
                 Console.WriteLine("6 - Exibir motorista e CNH");
+                Console.WriteLine("7 - Testar Carro");
                 Console.WriteLine("0 - Sair");
                 Console.Write("Escolha uma opção: ");
 
@@ -36,7 +37,7 @@ namespace UrbanDrive
                     {
                         case "1":
                             veiculo.ExibirInformacoes();
-                        break;
+                            break;
 
                         case "2":
                             Console.Write("Digite a placa do novo veículo: ");
@@ -44,7 +45,7 @@ namespace UrbanDrive
                             veiculo = new Veiculo(2, placaNovoVeiculo, "Modelo teste", 80.00m);
                             Console.WriteLine("Veículo criado com sucesso.");
                             veiculo.ExibirInformacoes();
-                        break;
+                            break;
 
                         case "3":
                             Console.Write("Digite a nova placa: ");
@@ -52,15 +53,15 @@ namespace UrbanDrive
                             veiculo.Placa = novaPlaca;
                             Console.WriteLine("Placa alterada com sucesso.");
                             veiculo.ExibirInformacoes();
-                        break;
+                            break;
 
                         case "4":
                             frota.ExibirVeiculos();
-                        break;
+                            break;
 
                         case "5":
                             ConfiguradorSistema.ExibirConfiguracoes();
-                        break;
+                            break;
 
                         case "6":
                             Console.WriteLine("\n=== Dados do Motorista ===");
@@ -69,7 +70,11 @@ namespace UrbanDrive
                             Console.WriteLine($"Número da CNH: {motorista.CNH.Numero}");
                             Console.WriteLine($"Categoria: {motorista.CNH.Categoria}");
                             Console.WriteLine($"Validade: {motorista.CNH.DataValidade}");
-                        break;
+                            break;
+
+                        case "7":
+                            TestarCarro();
+                            break;
 
                         default:
                             Console.WriteLine("Opção inválida.");
@@ -81,6 +86,30 @@ namespace UrbanDrive
                     Console.WriteLine($"Valor inválido: {ex.Message}");
                 }
             }
+        }
+
+        static void TestarCarro()
+        {
+            Console.WriteLine("\n=== Teste do Carro ===");
+
+            Carro carroTeste = new Carro(1, "ABC-1234", "Gol", 100m, 4);
+            carroTeste.ExibirInformacoes();
+            Console.WriteLine($"Aluguel de 3 dias: R$ {carroTeste.CalcularAluguel(3):F2}");
+
+            Veiculo veiculoTeste = carroTeste;
+            Console.WriteLine($"Polimorfismo (via Veiculo): R$ {veiculoTeste.CalcularAluguel(3):F2}");
+
+            carroTeste.RealizarManutencao();
+            carroTeste.RealizarManutencao("Pastilha de freio");
+
+            try { new Carro(2, "", "Uno", 80m, 4); }
+            catch (ArgumentException ex) { Console.WriteLine("Placa inválida: " + ex.Message); }
+
+            try { new Carro(3, "XYZ-9999", "Uno", 80m, 0); }
+            catch (ArgumentException ex) { Console.WriteLine("Portas inválidas: " + ex.Message); }
+
+            try { carroTeste.CalcularAluguel(0); }
+            catch (ArgumentException ex) { Console.WriteLine("Dias inválidos: " + ex.Message); }
         }
     }
 }
