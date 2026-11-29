@@ -34,5 +34,28 @@ namespace UrbanDrive.Entities
         {
             Console.WriteLine($"ID: {Identificador} | Modelo: {Modelo} | Placa: {Placa} | Diária: R$ {ValorBaseDiaria:F2}");
         }
+
+        public virtual decimal CalcularAluguel(int dias)
+        {
+            if (dias <= 0)
+            {
+                throw new ArgumentException("A quantidade de dias deve ser maior que zero.");
+            }
+            return ValorBaseDiaria * dias;
+        }
+
+        public virtual void RealizarManutencao()
+        {
+            Console.WriteLine($"Manutenção realizada no veículo {Modelo} ({Placa}).");
+        }
+
+        public virtual void RealizarManutencao(string pecaSubstituida)
+        {
+            if (string.IsNullOrWhiteSpace(pecaSubstituida))
+            {
+                throw new ArgumentException("A peça substituída não pode ser nula ou vazia.");
+            }
+            Console.WriteLine($"Manutenção realizada no veículo {Modelo} ({Placa}). Peça substituída: {pecaSubstituida}.");
+        }
     }
 }
