@@ -1,8 +1,9 @@
 ﻿using System;
+using UrbanDrive.Interfaces;
 
 namespace UrbanDrive.Entities
 {
-    public class Veiculo
+    public abstract class Veiculo : IImprimivel
     {
         private string _placa = string.Empty;
         public int Identificador { get; set; }
@@ -30,9 +31,14 @@ namespace UrbanDrive.Entities
             ValorBaseDiaria = valorBaseDiaria;
         }
 
+        public virtual string GerarRelatorio()
+        {
+            return $"ID: {Identificador} | Modelo: {Modelo} | Placa: {Placa} | Diária: R$ {ValorBaseDiaria:F2}";
+        }
+
         public virtual void ExibirInformacoes()
         {
-            Console.WriteLine($"ID: {Identificador} | Modelo: {Modelo} | Placa: {Placa} | Diária: R$ {ValorBaseDiaria:F2}");
+            Console.WriteLine(GerarRelatorio());
         }
 
         public virtual decimal CalcularAluguel(int dias)

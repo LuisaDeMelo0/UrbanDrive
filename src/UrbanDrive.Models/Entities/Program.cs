@@ -8,7 +8,7 @@ namespace UrbanDrive
     {
         static void Main()
         {
-            Veiculo veiculo = new Veiculo(1, "ABC1D23", "Fiat Uno", 120.00m);
+            Veiculo veiculo = new Carro(1, "ABC1D23", "Fiat Uno", 120.00m, 4);
             Frota frota = new Frota();
             frota.AdicionarVeiculo(veiculo);
 
@@ -45,7 +45,7 @@ namespace UrbanDrive
                         case "2":
                             Console.Write("Digite a placa do novo veículo: ");
                             string placaNovoVeiculo = Console.ReadLine() ?? "";
-                            veiculo = new Veiculo(2, placaNovoVeiculo, "Modelo teste", 80.00m);
+                            veiculo = new Carro(2, placaNovoVeiculo, "Modelo teste", 80.00m, 4);
                             Console.WriteLine("Veículo criado com sucesso.");
                             veiculo.ExibirInformacoes();
                             break;
