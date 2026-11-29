@@ -1,4 +1,3 @@
-
 # Diagrama de Classes - UrbanDrive
 
 ```mermaid
@@ -10,6 +9,26 @@ classDiagram
         +string Modelo
         +decimal ValorBaseDiaria
         +Veiculo(int identificador, string placa, string modelo, decimal valorBaseDiaria)
+        +ExibirInformacoes()
+        +CalcularAluguel(int dias) decimal
+        +RealizarManutencao()
+        +RealizarManutencao(string pecaSubstituida)
+    }
+
+    class Carro {
+        -int _quantidadePortas
+        +int QuantidadePortas
+        +Carro(int identificador, string placa, string modelo, decimal valorBaseDiaria, int quantidadePortas)
+        +CalcularAluguel(int dias) decimal
+        +ExibirInformacoes()
+    }
+
+    class Patinete {
+        <<sealed>>
+        -int _autonomiaBateria
+        +int AutonomiaBateria
+        +Patinete(int identificador, string placa, string modelo, decimal valorBaseDiaria, int autonomiaBateria)
+        +CalcularAluguel(int dias) decimal
         +ExibirInformacoes()
     }
 
@@ -40,6 +59,9 @@ classDiagram
         +static ExibirConfiguracoes()
     }
 
+    Veiculo <|-- Carro : herda
+    Veiculo <|-- Patinete : herda
     Frota o-- "0..*" Veiculo : agrega
     Motorista *-- "1" CNH : compoe
+    Carro ..> ConfiguradorSistema : usa TaxaServico
 ```
