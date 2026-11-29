@@ -29,6 +29,7 @@ namespace UrbanDrive.Entities
             Placa = placa;
             Modelo = modelo;
             ValorBaseDiaria = valorBaseDiaria;
+            ConfiguradorSistema.RegistrarVeiculoCriado();
         }
 
         public virtual string GerarRelatorio()

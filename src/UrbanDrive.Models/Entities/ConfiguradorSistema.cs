@@ -11,6 +11,19 @@ namespace UrbanDrive.Entities
             Console.WriteLine("\n=== Configurações do Sistema ===");
             Console.WriteLine($"Sistema: {NomeSistema}");
             Console.WriteLine($"Taxa de serviço: {TaxaServico:P}");
+            Console.WriteLine($"Veículos criados: {TotalVeiculos}");
+        }
+
+        private static int _totalVeiculos;
+
+        public static int TotalVeiculos
+        {
+            get { return _totalVeiculos; }
+        }
+
+        public static void RegistrarVeiculoCriado()
+        {
+            _totalVeiculos++;
         }
     }
 }

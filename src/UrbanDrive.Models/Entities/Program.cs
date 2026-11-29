@@ -27,6 +27,7 @@ namespace UrbanDrive
                 Console.WriteLine("7 - Testar Carro");
                 Console.WriteLine("8 - Comparar aluguel de Carro e Patinete");
                 Console.WriteLine("9 - Testar veículos elétricos");
+                Console.WriteLine("10 - Testar locação");
                 Console.WriteLine("0 - Sair");
                 Console.Write("Escolha uma opção: ");
 
@@ -81,6 +82,10 @@ namespace UrbanDrive
 
                         case "9":
                             TestarEletricos();
+                            break;
+
+                        case "10":
+                            TestarLocacao();
                             break;
 
                         default:
@@ -170,6 +175,26 @@ namespace UrbanDrive
 
             Console.WriteLine("\nPressione Enter para voltar ao menu...");
             Console.ReadLine();
+        }
+
+        static void TestarLocacao()
+        {
+            Console.WriteLine("\n=== Locação ===");
+
+            Motorista motorista = new Motorista(1, "Maria", "123456", "B", new DateOnly(2030, 12, 31));
+            Motorista vencido = new Motorista(2, "João", "654321", "B", new DateOnly(2020, 1, 1));
+            Veiculo carro = new Carro(30, "LOC-0001", "Onix", 100m, 4);
+            Veiculo patinete = new Patinete(31, "LOC-0002", "Patinete W", 30m, 25);
+
+            Console.WriteLine(new Locacao(motorista, carro, 3).GerarRelatorio());
+            Console.WriteLine(new Locacao(motorista, patinete, 3).GerarRelatorio());
+            Console.WriteLine(new Locacao(vencido, patinete, 3).GerarRelatorio());
+
+            try { new Locacao(vencido, carro, 3); }
+            catch (ArgumentException ex) { Console.WriteLine("Locação recusada: " + ex.Message); }
+
+            try { new Locacao(motorista, carro, 0); }
+            catch (ArgumentException ex) { Console.WriteLine("Locação recusada: " + ex.Message); }
         }
     }
 }
