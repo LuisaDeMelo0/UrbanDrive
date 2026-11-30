@@ -46,7 +46,7 @@ Ampliar o modelo orientado a objetos para representar relacionamentos entre clas
 | T06 | Concluída | `Frota.cs` | Agregação implementada, com adição e listagem de veículos. |
 | T07 | Concluída | `ConfiguradorSistema.cs` | Propriedades e método estáticos implementados e testados. |
 | T08 | Concluída | `Program.cs` | Demonstração integrada das classes e testes de validação realizados. |
-| T09 | Concluída | Diagrama de classes | Atualização e registro do diagrama ainda necessários |
+| T09 | Concluída | `diagrama-classes.md` | Diagrama atualizado e consolidado com os relacionamentos da sprint. |
 
 Testes realizados
 Teste                                        Resultado

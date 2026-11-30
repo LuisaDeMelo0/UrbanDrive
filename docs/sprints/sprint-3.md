@@ -57,9 +57,9 @@ Implementar diferentes comportamentos para as categorias de veículos por meio d
 | T11 | Concluída | `Carro.cs` | Enviado diretamente à `main`, sem branch própria. Aluguel reaproveita `base.CalcularAluguel` e soma a taxa do `ConfiguradorSistema`. |
 | T12 | Concluída | `Patinete.cs` | Desenvolvida na branch `feature/patinete` e integrada à `main` por Pull Request. |
 | T13 | Concluída | `Program.cs` | Opções 7 e 8 implementadas, com limpeza de tela e pausa para registrar evidências. |
-| T14 | Pendente | - | Diagrama ainda precisa incluir `Carro` e `Patinete`. |
-| T15 | Pendente | - | Backlog ainda precisa ser atualizado. |
-| T16 | Pendente | - | Testes automatizados ainda não criados; os testes atuais são manuais, pelo console. |
+| T14 | Concluída | `diagrama-classes.md` | Diagrama atualizado com `Carro`, `Patinete` e suas relações. |
+| T15 | Concluída | `backlog.md` | Backlog atualizado com os requisitos da sprint. |
+| T16 | Concluída no formato manual | `docs/testes.md` | Testes automatizados não foram criados; os cenários são executados pelo console e registrados no documento de testes. |
 
 ### Testes realizados
 | Teste | Resultado |
